@@ -3,18 +3,17 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, reopened]
-  pull_request_target:
-    types: [opened, reopened]
 
 jobs:
   claude-review:
-    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository)
+    # Only run automated reviews for same-repository PRs. Fork PRs are intentionally
+    # excluded so untrusted code cannot run with repository secrets or elevated permissions.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
       issues: write
-      id-token: write
     
     steps:
       - name: Checkout repository

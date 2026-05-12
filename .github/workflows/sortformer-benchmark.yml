@@ -26,6 +26,7 @@ jobs:
 
       - name: Cache Swift packages and build
         uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
         with:
           path: |
             .build
@@ -34,12 +35,14 @@ jobs:
 
       - name: Cache Sortformer models
         uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
         with:
           path: ~/Library/Application Support/FluidAudio/Models/diar-streaming-sortformer-coreml
           key: ${{ runner.os }}-sortformer-models-high-latency
 
       - name: Cache AMI dataset
         uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
         with:
           path: ~/FluidAudioDatasets/ami_official
           key: ${{ runner.os }}-ami-dataset
